@@ -1,21 +1,33 @@
 body{
     font-family: Arial,sans-serif;
     text-align: center;
-    background: #f4f4f4;
+    background: hsl(195, 12%, 74%);
+
 }
 
 h1{
     margin-top: 20px;
+    color: rgb(0, 139, 132);
+}
+#container{
+    background-color: rgb(0, 177, 247);
+    display: flex;
+    justify-content: center; 
+    align-items: center;                
+    width: 350px;
+    margin: 0 auto;  
+    border-radius: 8px;
 }
 #tabuleiro{
+    width: 100%;
     display: grid;
     grid-template-columns: repeat(3,100px);
-    gap:10px;
+    gap:5px;
     justify-content: center;
-    margin: 330px auto;
+    
 }
 
-.celula{
+.celula {
     width: 100px;
     height: 100px;
     font-size: 50px;
@@ -23,8 +35,13 @@ h1{
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    border: 2px solid black;
-}
+    box-sizing: border-box;       
+    border-right: 2px solid black;
+    border-bottom: 2px solid black;
+    user-select: none;           
+  }
+  
+  
 
 .celula:nth-child(1),
 .celula:nth-child(2),
@@ -40,12 +57,12 @@ h1{
 .celula:nth-child(3),
 .celula:nth-child(6),
 .celula:nth-child(9){
-    border-right:none ;
+    border-right: none;
 }
 .celula:nth-child(7),
 .celula:nth-child(8),
 .celula:nth-child(9){
-    border-bottom:none ;
+    border-bottom: none
 }
 
 #status{
@@ -58,11 +75,11 @@ button{
     font-size: 16px;
     background: #0077ff;
     color: white;
-    border: none;
+    border-radius: 8px;
     cursor: pointer;
 
 }
 
 button:hover{
-    background: #005fd1;
+    background: #012d5f;
 }

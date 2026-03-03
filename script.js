@@ -41,6 +41,7 @@ quadrado.forEach(e => {
         
         if (evento.target.textContent !== "") return;
         const simbolo = (jogador === 1) ? "X" : "O";
+        
 
         evento.target.textContent = simbolo;
         tabuleiro[index] = simbolo;
