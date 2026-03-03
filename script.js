@@ -11,50 +11,54 @@ const combinacoesVitoria = [
 ];
 
 
-function verificarGahador(){
+function verificarGanhador(){
 for (const sequencia of combinacoesVitoria) {
     const [a,b,c] = sequencia//Desestruturaçao pega as combinaçoes
-    console.log(sequencia)
+    
+    if(tabuleiro[a] && tabuleiro[a]===tabuleiro[b]&& tabuleiro[a] ===tabuleiro[c]){
+        return tabuleiro[a];
+    }
+}
+    return null;
 }
 
-}
+
 function atualizaJogador(){
-    const simbolo = (jogador === 1) ? "X" : "O";
+    const simbolo = (jogador === 1) ? "X" : "O"; // condicao ? Verdadeiro : Falso
     stt.textContent = "Vez do jogador: "+simbolo;
 }
+
 function reiniciar(){
     tabuleiro=["","","","","","","","",""];
     quadrado.forEach(c=>c.textContent="");
     jogador=1;
-    console.log(tabuleiro);
-    
 }
+
 quadrado.forEach(e => {
     e.addEventListener("click",(evento)=>{
         
         const index = evento.target.dataset.index;
-        tabuleiro[index] = jogador;
+        
         if (evento.target.textContent !== "") return;
-        
-        
-        if (jogador === 1) {
-            evento.target.textContent = "X";
-            jogador = 0; 
-        } else {
-            evento.target.textContent = "O";
-            jogador = 1; 
-        }
+        const simbolo = (jogador === 1) ? "X" : "O";
 
-        console.log("Estado do tabuleiro:", tabuleiro);
+        evento.target.textContent = simbolo;
+        tabuleiro[index] = simbolo;
+
+        const vencedor = verificarGanhador();
+        if (vencedor) {
+            stt.textContent = "Vencedor: " + vencedor;
+            reiniciar();
+            return;
+        }else
+      
+        jogador = (jogador === 1) ? 0 : 1;
+      
         atualizaJogador();
-        verificarGahador();
+        
     });
 });
 
 btnReiniciar.addEventListener("click",()=>{
     reiniciar();
 });
-
-
-
-
